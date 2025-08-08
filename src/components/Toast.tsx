@@ -32,7 +32,7 @@ const Toast: React.FC<ToastProps> = ({
   return (
     <div className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-50 px-3 sm:px-4 py-2 sm:py-3 rounded-lg shadow-lg transition-all duration-300 transform translate-y-0 ${typeClasses}`} role="alert" aria-live="assertive">
       <div className="flex items-center space-x-2">
-        <span className="text-xs sm:text-sm font-medium">{message}</span>
+        <span className="text-sm font-medium">{message}</span>
         <button
           onClick={onClose}
           className="ml-2 text-white hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent rounded"

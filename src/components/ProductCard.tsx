@@ -111,7 +111,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
       {/* Product Details */}
       <div className="p-2 sm:p-3 space-y-1.5 sm:space-y-2">
         {/* Product Name */}
-        <h3 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2" id={`product-name-${id}`}>
+        <h3 className="text-base sm:text-base font-semibold text-gray-800 line-clamp-2" id={`product-name-${id}`}>
           {name}
         </h3>
 
@@ -122,7 +122,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Product Price */}
         <div 
-          className="text-base sm:text-lg font-bold text-gray-900"
+          className="text-lg sm:text-lg font-bold text-gray-900"
           aria-live="polite"
           aria-label={`Price: ${formatPrice(displayedPrice, currency)}`}
         >
@@ -134,7 +134,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           <div>
             <label 
               htmlFor={`variant-select-${id}`}
-              className="block text-xs font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-gray-700 mb-1"
               id={`variant-label-${id}`}
             >
               {variants[0]?.name || 'Options'}
@@ -143,7 +143,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               id={`variant-select-${id}`}
               value={selectedVariant}
               onChange={(e) => setSelectedVariant(e.target.value)}
-              className="w-full px-2 py-1 text-xs sm:text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
               disabled={!inStock}
               aria-labelledby={`variant-label-${id}`}
               aria-describedby={selectedVariant ? `variant-description-${id}` : undefined}
@@ -171,7 +171,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         <div>
           <label 
             htmlFor={`quantity-input-${id}`}
-            className="block text-xs font-medium text-gray-700 mb-1"
+            className="block text-sm font-medium text-gray-700 mb-1"
             id={`quantity-label-${id}`}
           >
             Quantity
@@ -190,7 +190,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           onClick={handleAddToCart}
           onKeyDown={handleKeyDown}
           disabled={isButtonDisabled}
-          className={`w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-md text-xs sm:text-sm font-medium transition-colors duration-200 ${
+          className={`w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-md text-sm font-medium transition-colors duration-200 ${
             !isButtonDisabled
               ? 'bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
