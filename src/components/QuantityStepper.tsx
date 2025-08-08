@@ -53,15 +53,15 @@ const QuantityStepper: React.FC<QuantityStepperProps> = ({
   };
 
   return (
-    <div className="flex items-center space-x-1" role="group" aria-labelledby={ariaLabelledBy}>
+    <div className="flex items-center space-x-1 sm:space-x-2" role="group" aria-labelledby={ariaLabelledBy}>
       <button
         onClick={handleDecrease}
         disabled={disabled || quantity <= min}
-        className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+        className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         aria-label="Decrease quantity"
         type="button"
       >
-        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
         </svg>
       </button>
@@ -74,7 +74,7 @@ const QuantityStepper: React.FC<QuantityStepperProps> = ({
         min={min}
         max={max}
         disabled={disabled}
-        className="w-8 h-6 sm:w-10 sm:h-7 text-center text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+        className="w-10 h-7 sm:w-12 sm:h-8 lg:w-14 lg:h-9 text-center text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
         aria-label="Quantity"
         id={productId ? `quantity-input-${productId}` : undefined}
         aria-labelledby={ariaLabelledBy}
@@ -84,11 +84,11 @@ const QuantityStepper: React.FC<QuantityStepperProps> = ({
       <button
         onClick={handleIncrease}
         disabled={disabled || quantity >= max}
-        className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+        className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         aria-label="Increase quantity"
         type="button"
       >
-        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
         </svg>
       </button>

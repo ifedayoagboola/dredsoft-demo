@@ -15,9 +15,9 @@ const ProductRating: React.FC<ProductRatingProps> = ({
   size = 'md'
 }) => {
   const sizeClasses = {
-    sm: 'w-2.5 h-2.5 sm:w-3 sm:h-3',
-    md: 'w-3 h-3 sm:w-4 sm:h-4',
-    lg: 'w-4 h-4 sm:w-5 sm:h-5'
+    sm: 'w-3 h-3 sm:w-4 sm:h-4',
+    md: 'w-4 h-4 sm:w-5 sm:h-5',
+    lg: 'w-5 h-5 sm:w-6 sm:h-6'
   };
 
   const renderStars = () => {
@@ -84,7 +84,7 @@ const ProductRating: React.FC<ProductRatingProps> = ({
     <div className="flex items-center space-x-0.5 sm:space-x-1" role="group" aria-label={`Product rating: ${formatRating(average)} out of 5 stars`}>
       <div className="flex" aria-hidden="true">{renderStars()}</div>
       {showCount && (
-        <span className="text-sm text-gray-600" aria-label={`${formatRating(average)} out of 5 stars from ${count} reviews`}>
+        <span className="text-sm sm:text-base text-gray-600" aria-label={`${formatRating(average)} out of 5 stars from ${count} reviews`}>
           ({formatRating(average)} • {count})
         </span>
       )}
