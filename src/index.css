@@ -1,13 +1,109 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ensure proper focus visibility */
+*:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .bg-gray-50 {
+    background-color: #ffffff;
+  }
+  
+  .text-gray-600 {
+    color: #000000;
+  }
+  
+  .text-gray-700 {
+    color: #000000;
+  }
+  
+  .text-gray-800 {
+    color: #000000;
+  }
+  
+  .text-gray-900 {
+    color: #000000;
+  }
+  
+  .border-gray-300 {
+    border-color: #000000;
+  }
+}
+
+/* Ensure minimum color contrast ratio of 4.5:1 */
+.text-gray-600 {
+  color: #374151; /* Darker gray for better contrast */
+}
+
+.text-gray-700 {
+  color: #374151; /* Darker gray for better contrast */
+}
+
+.text-gray-800 {
+  color: #1f2937; /* Darker gray for better contrast */
+}
+
+.text-gray-900 {
+  color: #111827; /* Darker gray for better contrast */
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  /* Ensure touch targets are at least 44px */
+  button, select, input {
+    min-height: 44px;
+  }
+  
+  /* Improve text readability on small screens */
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  
+  /* Ensure proper spacing for mobile */
+  .space-y-2 > * + * {
+    margin-top: 0.5rem;
+  }
+  
+  .space-y-3 > * + * {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Improve focus visibility on mobile */
+@media (hover: none) and (pointer: coarse) {
+  .focus\:ring-2:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
 }
